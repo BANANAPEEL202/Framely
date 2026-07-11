@@ -1,0 +1,222 @@
+import CoreGraphics
+import Foundation
+
+struct VideoMetadata: Sendable {
+    var fileType: String = "—"
+    var fileSizeBytes: Int64 = 0
+    var duration: Double = 0
+    var fps: Double = 0
+    var width: Int = 0
+    var height: Int = 0
+    var videoCodec: String = "—"
+    var bitrate: Int64 = 0
+
+    var fileSizeText: String {
+        ByteCountFormatter.string(fromByteCount: fileSizeBytes, countStyle: .file)
+    }
+    var resolutionText: String {
+        width > 0 ? "\(width) × \(height)" : "—"
+    }
+    var durationText: String {
+        Self.timecode(duration)
+    }
+    var fpsText: String {
+        fps > 0 ? String(format: "%.6g fps", fps) : "—"
+    }
+    var bitrateText: String {
+        bitrate > 0 ? String(format: "%.2f Mbps", Double(bitrate) / 1_000_000) : "—"
+    }
+
+    static func timecode(_ seconds: Double) -> String {
+        guard seconds.isFinite, seconds >= 0 else { return "—" }
+        let total = Int(seconds.rounded(.down))
+        let h = total / 3600, m = (total % 3600) / 60, s = total % 60
+        let frac = Int(((seconds - Double(total)) * 10).rounded())
+        return h > 0
+            ? String(format: "%d:%02d:%02d.%d", h, m, s, frac)
+            : String(format: "%d:%02d.%d", m, s, frac)
+    }
+}
+
+enum OutputFormat: String, CaseIterable, Identifiable {
+    case mp4, mov, mkv, webm, gif
+    var id: String { rawValue }
+}
+
+enum QualityPreset: String, CaseIterable, Identifiable {
+    case original = "Original"
+    case high = "High"
+    case medium = "Medium"
+    case low = "Low"
+    case targetSize = "Target size"
+    var id: String { rawValue }
+
+    /// Short pill label.
+    var display: String {
+        switch self {
+        case .original: return "Orig"
+        case .high: return "High"
+        case .medium: return "Med"
+        case .low: return "Low"
+        case .targetSize: return "Size"
+        }
+    }
+
+    /// CRF for libx264; CommandBuilder shifts it for VP9.
+    var crf: Int? {
+        switch self {
+        case .original: return nil
+        case .high: return 18
+        case .medium: return 23
+        case .low: return 30
+        case .targetSize: return nil
+        }
+    }
+    /// VideoToolbox constant-quality value (1–100).
+    var vtQuality: Int {
+        switch self {
+        case .original: return 80
+        case .high: return 68
+        case .medium: return 52
+        case .low: return 36
+        case .targetSize: return 52
+        }
+    }
+
+    /// Rough bits-per-pixel-per-frame used for the size estimate.
+    var bitsPerPixel: Double? {
+        switch self {
+        case .original: return nil
+        case .high: return 0.12
+        case .medium: return 0.06
+        case .low: return 0.025
+        case .targetSize: return nil
+        }
+    }
+}
+
+enum ScalePreset: String, CaseIterable, Identifiable {
+    case original = "Original"
+    case p1080 = "1080p"
+    case p720 = "720p"
+    case p480 = "480p"
+    var id: String { rawValue }
+
+    var maxHeight: Int? {
+        switch self {
+        case .original: return nil
+        case .p1080: return 1080
+        case .p720: return 720
+        case .p480: return 480
+        }
+    }
+}
+
+enum FPSPreset: String, CaseIterable, Identifiable {
+    case original = "Original"
+    case f24 = "24"
+    case f30 = "30"
+    case f60 = "60"
+    var id: String { rawValue }
+    var value: Double? { Double(rawValue) }
+}
+
+enum AudioFormat: String, CaseIterable, Identifiable {
+    case m4a, mp3, wav
+    var id: String { rawValue }
+}
+
+struct OperationSettings {
+    var format: OutputFormat = .mp4
+    var quality: QualityPreset = .medium
+    var targetSizeMB: Double = 25
+    var scale: ScalePreset = .original
+    var fps: FPSPreset = .original
+    var removeAudio: Bool = false
+    var trimStart: Double = 0
+    var trimEnd: Double = 0   // set to duration when metadata loads
+    var outputName: String = ""   // without extension; empty = "<source>_processed"
+}
+
+struct ExportProgress: Equatable, Sendable {
+    var fraction: Double = 0
+    /// Encoding speed as a multiple of realtime (ffmpeg's `speed=`).
+    var speed: Double?
+    var etaSeconds: Double?
+
+    var detailText: String? {
+        var parts: [String] = []
+        if let speed { parts.append(String(format: "%.1f× realtime", speed)) }
+        if let etaSeconds, etaSeconds.isFinite {
+            let s = Int(etaSeconds.rounded())
+            parts.append(s >= 60 ? "~\(s / 60)m \(s % 60)s left" : "~\(s)s left")
+        }
+        return parts.isEmpty ? nil : parts.joined(separator: " · ")
+    }
+}
+
+enum JobState: Equatable {
+    case idle
+    case loadingMetadata
+    case running(ExportProgress)
+    case failed(message: String)
+}
+
+/// A completed export, kept in the sidebar as history.
+struct TaskRecord: Identifiable {
+    let id = UUID()
+    let output: URL
+    let sizeText: String
+    let date: Date
+    let poster: CGImage?
+}
+
+@Observable
+final class VideoItem: Identifiable {
+    let id = UUID()
+    let url: URL
+    let addedAt = Date()
+    var metadata = VideoMetadata()
+    var settings = OperationSettings()
+    var state: JobState = .loadingMetadata
+    var runningProcess: Process?
+    var poster: CGImage?
+
+    init(url: URL) {
+        self.url = url
+    }
+
+    var displayName: String { url.lastPathComponent }
+
+    var trimmedDuration: Double {
+        max(0, settings.trimEnd - settings.trimStart)
+    }
+
+    var isTrimmed: Bool {
+        settings.trimStart > 0.05 || settings.trimEnd < metadata.duration - 0.05
+    }
+
+    /// Estimated output size in bytes for the current settings, nil when unknowable.
+    var estimatedOutputBytes: Int64? {
+        let dur = trimmedDuration
+        guard dur > 0, metadata.width > 0 else { return nil }
+        switch settings.quality {
+        case .targetSize:
+            return Int64(settings.targetSizeMB * 1_000_000)
+        case .original:
+            guard metadata.duration > 0 else { return nil }
+            return Int64(Double(metadata.fileSizeBytes) * dur / metadata.duration)
+        default:
+            guard let bpp = settings.quality.bitsPerPixel else { return nil }
+            var w = metadata.width, h = metadata.height
+            if let maxH = settings.scale.maxHeight, h > maxH {
+                w = w * maxH / h
+                h = maxH
+            }
+            let fps = settings.fps.value ?? max(metadata.fps, 1)
+            let videoBits = Double(w * h) * fps * bpp * dur
+            let audioBits = settings.removeAudio ? 0 : 128_000.0 * dur
+            return Int64((videoBits + audioBits) / 8)
+        }
+    }
+}
