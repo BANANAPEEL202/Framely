@@ -44,6 +44,11 @@ enum CommandBuilder {
             // with an already-compatible codec — stream copy, no re-encode at all.
             if canRemux(item) {
                 args += ["-c:v", "copy"]
+                // MKV/WebM sources tag HEVC as hev1, which QuickTime/mp4 players
+                // reject — retag to hvc1 when copying into an Apple container.
+                if item.metadata.videoCodec == "H.265", s.format != .mkv {
+                    args += ["-tag:v", "hvc1"]
+                }
             } else {
                 // Hardware encoder (VideoToolbox) — several times faster than libx264.
                 args += ["-c:v", "h264_videotoolbox", "-pix_fmt", "yuv420p"]

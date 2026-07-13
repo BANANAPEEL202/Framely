@@ -1,6 +1,16 @@
 import CoreGraphics
 import Foundation
 
+/// "-84%"/"+12%" style label comparing a new byte count to the original.
+/// Rounds to the nearest whole percent; nil when there's no original to compare against.
+func sizeChangeText(from originalBytes: Int64, to newBytes: Int64) -> String? {
+    guard originalBytes > 0 else { return nil }
+    let delta = (Double(newBytes) - Double(originalBytes)) / Double(originalBytes) * 100
+    let rounded = Int(delta.rounded())
+    if rounded == 0 { return "±0%" }
+    return rounded > 0 ? "+\(rounded)%" : "\(rounded)%"
+}
+
 struct VideoMetadata: Sendable {
     var fileType: String = "—"
     var fileSizeBytes: Int64 = 0
@@ -14,8 +24,12 @@ struct VideoMetadata: Sendable {
     var fileSizeText: String {
         ByteCountFormatter.string(fromByteCount: fileSizeBytes, countStyle: .file)
     }
+    /// "1080p" style label (common video-profile convention) instead of raw
+    /// width×height. Uses the shorter side so portrait clips label the same
+    /// way landscape ones do (e.g. a 1080×1920 phone video reads "1080p").
     var resolutionText: String {
-        width > 0 ? "\(width) × \(height)" : "—"
+        guard width > 0, height > 0 else { return "—" }
+        return "\(min(width, height))p"
     }
     var durationText: String {
         Self.timecode(duration)
@@ -38,12 +52,22 @@ struct VideoMetadata: Sendable {
     }
 }
 
-enum OutputFormat: String, CaseIterable, Identifiable {
+enum OutputFormat: String, CaseIterable, Identifiable, Codable {
     case mp4, mov, mkv, webm, gif
     var id: String { rawValue }
+
+    /// Rough size multiplier vs. H.264 (mp4/mov/mkv) at the same settings —
+    /// used only for the size estimate, not the actual encode.
+    var sizeMultiplier: Double {
+        switch self {
+        case .mp4, .mov, .mkv: return 1.0
+        case .webm: return 0.85   // VP9 is modestly more efficient than H.264
+        case .gif: return 3.0     // palette-based, no real inter-frame compression
+        }
+    }
 }
 
-enum QualityPreset: String, CaseIterable, Identifiable {
+enum QualityPreset: String, CaseIterable, Identifiable, Codable {
     case original = "Original"
     case high = "High"
     case medium = "Medium"
@@ -95,7 +119,7 @@ enum QualityPreset: String, CaseIterable, Identifiable {
     }
 }
 
-enum ScalePreset: String, CaseIterable, Identifiable {
+enum ScalePreset: String, CaseIterable, Identifiable, Codable {
     case original = "Original"
     case p1080 = "1080p"
     case p720 = "720p"
@@ -112,7 +136,7 @@ enum ScalePreset: String, CaseIterable, Identifiable {
     }
 }
 
-enum FPSPreset: String, CaseIterable, Identifiable {
+enum FPSPreset: String, CaseIterable, Identifiable, Codable {
     case original = "Original"
     case f24 = "24"
     case f30 = "30"
@@ -121,14 +145,14 @@ enum FPSPreset: String, CaseIterable, Identifiable {
     var value: Double? { Double(rawValue) }
 }
 
-enum AudioFormat: String, CaseIterable, Identifiable {
-    case m4a, mp3, wav
+enum AudioFormat: String, CaseIterable, Identifiable, Codable {
+    case mp3, m4a, wav
     var id: String { rawValue }
 }
 
-struct OperationSettings {
+struct OperationSettings: Codable {
     var format: OutputFormat = .mp4
-    var quality: QualityPreset = .medium
+    var quality: QualityPreset = .original
     var targetSizeMB: Double = 25
     var scale: ScalePreset = .original
     var fps: FPSPreset = .original
@@ -169,13 +193,19 @@ struct TaskRecord: Identifiable {
     let sizeText: String
     let date: Date
     let poster: CGImage?
+    /// Resolution/fps of the actual output file (probed after encode; may
+    /// differ from the source when resolution/fps were changed).
+    let resolutionText: String
+    let fpsText: String
+    /// "-84%"/"+12%" vs. the original file size, nil when there's nothing to compare.
+    let sizeChangeText: String?
 }
 
 @Observable
 final class VideoItem: Identifiable {
     let id = UUID()
     let url: URL
-    let addedAt = Date()
+    var addedAt = Date()
     var metadata = VideoMetadata()
     var settings = OperationSettings()
     var state: JobState = .loadingMetadata
@@ -187,6 +217,16 @@ final class VideoItem: Identifiable {
     }
 
     var displayName: String { url.lastPathComponent }
+
+    var isRunning: Bool {
+        if case .running = state { return true }
+        return false
+    }
+
+    var isFailed: Bool {
+        if case .failed = state { return true }
+        return false
+    }
 
     var trimmedDuration: Double {
         max(0, settings.trimEnd - settings.trimStart)
@@ -200,12 +240,28 @@ final class VideoItem: Identifiable {
     var estimatedOutputBytes: Int64? {
         let dur = trimmedDuration
         guard dur > 0, metadata.width > 0 else { return nil }
+        let formatMultiplier = settings.format.sizeMultiplier
+
         switch settings.quality {
         case .targetSize:
             return Int64(settings.targetSizeMB * 1_000_000)
         case .original:
             guard metadata.duration > 0 else { return nil }
-            return Int64(Double(metadata.fileSizeBytes) * dur / metadata.duration)
+            // Same per-pixel, per-frame bitrate as the source, scaled by how
+            // much smaller/slower the output actually is — otherwise
+            // changing Resolution/Frame rate had no visible effect here.
+            var w = metadata.width, h = metadata.height
+            if let maxH = settings.scale.maxHeight, h > maxH {
+                w = w * maxH / h
+                h = maxH
+            }
+            let pixelRatio = Double(w * h) / Double(metadata.width * metadata.height)
+            let sourceFps = max(metadata.fps, 1)
+            let outputFps = settings.fps.value ?? sourceFps
+            let fpsRatio = outputFps / sourceFps
+            let durationRatio = dur / metadata.duration
+            return Int64(
+                Double(metadata.fileSizeBytes) * durationRatio * pixelRatio * fpsRatio * formatMultiplier)
         default:
             guard let bpp = settings.quality.bitsPerPixel else { return nil }
             var w = metadata.width, h = metadata.height
@@ -214,7 +270,7 @@ final class VideoItem: Identifiable {
                 h = maxH
             }
             let fps = settings.fps.value ?? max(metadata.fps, 1)
-            let videoBits = Double(w * h) * fps * bpp * dur
+            let videoBits = Double(w * h) * fps * bpp * dur * formatMultiplier
             let audioBits = settings.removeAudio ? 0 : 128_000.0 * dur
             return Int64((videoBits + audioBits) / 8)
         }

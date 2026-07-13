@@ -1,18 +1,19 @@
-name: VideoHub
+name: Framely
 options:
   bundleIdPrefix: com.jmo
   deploymentTarget:
     macOS: "14.0"
   createIntermediateGroups: true
 targets:
-  VideoHub:
+  Framely:
     type: application
     platform: macOS
     sources:
-      - VideoHub
+      - Framely
     settings:
       base:
-        PRODUCT_BUNDLE_IDENTIFIER: com.jmo.VideoHub
+        PRODUCT_NAME: Framely
+        PRODUCT_BUNDLE_IDENTIFIER: com.jmo.Framely
         MARKETING_VERSION: "1.0"
         CURRENT_PROJECT_VERSION: "1"
         SWIFT_VERSION: "5.10"
@@ -22,5 +23,6 @@ targets:
         CODE_SIGNING_REQUIRED: NO
         GENERATE_INFOPLIST_FILE: YES
         ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        INFOPLIST_KEY_CFBundleDisplayName: Framely
         INFOPLIST_KEY_NSHumanReadableCopyright: ""
         INFOPLIST_KEY_LSApplicationCategoryType: public.app-category.video

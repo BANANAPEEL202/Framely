@@ -47,9 +47,15 @@ enum FFmpeg {
         process.standardOutput = stdout
         process.standardError = FileHandle.nullDevice
         try process.run()
-        let data = stdout.fileHandleForReading.readDataToEndOfFile()
-        process.waitUntilExit()
-        return data
+        // Blocking reads/waits go to a dispatch queue so they can't tie up
+        // a thread in Swift concurrency's cooperative pool.
+        return await withCheckedContinuation { cont in
+            DispatchQueue.global(qos: .userInitiated).async {
+                let data = stdout.fileHandleForReading.readDataToEndOfFile()
+                process.waitUntilExit()
+                cont.resume(returning: data)
+            }
+        }
     }
 
     /// Run ffmpeg, reporting progress against `expectedDuration` seconds.
@@ -93,11 +99,13 @@ enum FFmpeg {
                 } else if line.hasPrefix("progress="), expectedDuration > 0 {
                     let outTime = progressState.outTime
                     let speed = progressState.speed
-                    var progress = ExportProgress(
-                        fraction: min(max(outTime / expectedDuration, 0), 1), speed: speed)
+                    var eta: Double?
                     if let speed, speed > 0 {
-                        progress.etaSeconds = max(expectedDuration - outTime, 0) / speed
+                        eta = max(expectedDuration - outTime, 0) / speed
                     }
+                    let progress = ExportProgress(
+                        fraction: min(max(outTime / expectedDuration, 0), 1),
+                        speed: speed, etaSeconds: eta)
                     Task { @MainActor in onProgress(progress) }
                 }
             }
@@ -111,6 +119,10 @@ enum FFmpeg {
         }
         stdout.fileHandleForReading.readabilityHandler = nil
         stderr.fileHandleForReading.readabilityHandler = nil
+        // Drain whatever stderr was still buffered when the process exited —
+        // the readability handler may not have fired for the final chunk,
+        // and that chunk usually holds the actual error message.
+        stderrTail.append(stderr.fileHandleForReading.readDataToEndOfFile())
 
         if process.terminationReason == .uncaughtSignal {
             throw FFmpegError.cancelled
