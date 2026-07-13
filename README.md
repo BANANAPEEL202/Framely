@@ -16,6 +16,17 @@ just the audio.
 - Hardware-accelerated encoding (VideoToolbox); cancel a running export any time
 
 
+## Installation
+
+1. Download `Framely-<version>.zip` from the [Releases](../../releases) page
+   and unzip it.
+2. Drag `Framely.app` into `/Applications`.
+3. First launch only: this build is ad-hoc signed, not notarized by Apple,
+   so Gatekeeper will refuse to open it normally. Right-click the app and
+   choose **Open**, then confirm **Open** in the dialog. (If macOS doesn't
+   offer that option, allow it via **System Settings → Privacy & Security →
+   Open Anyway**.) After that first launch, opening it normally works fine.
+
 ## Building
 
 ```
