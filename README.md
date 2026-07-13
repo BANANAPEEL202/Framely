@@ -1,5 +1,7 @@
 # Framely
 
+![CI](../../actions/workflows/ci.yml/badge.svg)
+
 A simple native macOS app for quick video work: drag in a clip, see its
 format/size/length/fps/resolution at a glance, then compress it, convert the
 container, change resolution or frame rate, trim the front/back, or extract
@@ -37,6 +39,13 @@ xcodebuild -project Framely.xcodeproj -scheme Framely -configuration Release bui
 
 Then copy `Framely.app` from the build output into `/Applications`. The
 build is ad-hoc signed, so no Apple Developer account is needed.
+
+## Testing & releases
+
+`xcodebuild test -project Framely.xcodeproj -scheme Framely -destination 'platform=macOS'`
+runs the unit test suite (`FramelyTests/`). CI runs this on every push/PR.
+Pushing a `v*` tag builds a Release, zips it, and publishes it to
+[Releases](../../releases) automatically.
 
 ## Notes
 

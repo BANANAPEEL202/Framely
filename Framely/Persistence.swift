@@ -24,12 +24,18 @@ private struct PersistedState: Codable {
 }
 
 enum Persistence {
-    private static let fileURL: URL = {
-        let base = FileManager.default.urls(for: .applicationSupportDirectory, in: .userDomainMask)[0]
-        let dir = base.appendingPathComponent("Framely", isDirectory: true)
+    /// Set only by tests, to redirect reads/writes away from the real
+    /// Application Support directory so running the test suite can't
+    /// clobber a developer's actual saved Recent list.
+    static var directoryOverride: URL?
+
+    private static var fileURL: URL {
+        let dir = directoryOverride ?? FileManager.default
+            .urls(for: .applicationSupportDirectory, in: .userDomainMask)[0]
+            .appendingPathComponent("Framely", isDirectory: true)
         try? FileManager.default.createDirectory(at: dir, withIntermediateDirectories: true)
         return dir.appendingPathComponent("recent.json")
-    }()
+    }
 
     static func save(items: [VideoItem], records: [TaskRecord]) {
         let state = PersistedState(

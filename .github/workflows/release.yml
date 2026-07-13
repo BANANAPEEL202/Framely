@@ -1,0 +1,49 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - 'v*'
+
+jobs:
+  release:
+    runs-on: macos-14
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install XcodeGen
+        run: brew install xcodegen
+
+      - name: Generate Xcode project
+        run: xcodegen generate
+
+      - name: Run tests
+        run: |
+          xcodebuild test \
+            -project Framely.xcodeproj \
+            -scheme Framely \
+            -destination 'platform=macOS'
+
+      - name: Build Release
+        run: |
+          xcodebuild -project Framely.xcodeproj -scheme Framely \
+            -configuration Release build
+
+      - name: Zip app
+        run: |
+          APP_DIR=$(xcodebuild -project Framely.xcodeproj -scheme Framely \
+            -configuration Release -showBuildSettings \
+            | awk -F' = ' '/ BUILT_PRODUCTS_DIR/{print $2; exit}')
+          VERSION="${GITHUB_REF_NAME#v}"
+          ditto -c -k --sequesterRsrc --keepParent \
+            "$APP_DIR/Framely.app" "Framely-${VERSION}.zip"
+
+      - name: Create GitHub Release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          gh release create "${GITHUB_REF_NAME}" Framely-*.zip \
+            --title "Framely ${GITHUB_REF_NAME}" \
+            --generate-notes

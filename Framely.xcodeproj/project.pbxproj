@@ -17,6 +17,7 @@
 		4A8B14D2EDADA8E29EC40487 /* MetadataLoader.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5A4B4EB6908D77AD10F3A54A /* MetadataLoader.swift */; };
 		4E04F8914EF5CF180E2D4576 /* libx265.215.dylib in CopyFiles */ = {isa = PBXBuildFile; fileRef = 11D1E6BFD93449641C215861 /* libx265.215.dylib */; };
 		580A5769D387466D8A400838 /* ffmpeg in Resources */ = {isa = PBXBuildFile; fileRef = AAD07D43CB09A643D278E17E /* ffmpeg */; };
+		5CA9CFAF177412F2F756A180 /* CommandBuilderTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = A197E426F5B9C484C3DDB742 /* CommandBuilderTests.swift */; };
 		5DF45D6B3930BA0649DFE2AC /* libdav1d.7.dylib in CopyFiles */ = {isa = PBXBuildFile; fileRef = 5BE1D6FFD765D0EC796FC4D8 /* libdav1d.7.dylib */; };
 		63D5D704DDBCF18F6017695F /* Models.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7EC467C77D3F5122D1B7D39A /* Models.swift */; };
 		86473074915DBB3136CD3097 /* SidebarView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A9B0A16ABB895A6A188C9687 /* SidebarView.swift */; };
@@ -27,10 +28,12 @@
 		AAAAB976EB42986471C62117 /* libswresample.6.1.100.dylib in CopyFiles */ = {isa = PBXBuildFile; fileRef = 885F0AF612E88241B0FEA105 /* libswresample.6.1.100.dylib */; };
 		B5D5006109E5BC3B4D8F665A /* TransportBar.swift in Sources */ = {isa = PBXBuildFile; fileRef = 78679D26589791632156B4DB /* TransportBar.swift */; };
 		BF556F45C7E92CAFE3CFA2CF /* DetailView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 01407FAB8DD5D2EB0364F2F2 /* DetailView.swift */; };
+		C0E776BE9DB9A96417C9E491 /* ModelsTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = D6F62154364C8B05985D9B7D /* ModelsTests.swift */; };
 		C67C5DBEAF577A0C812F50EC /* ThumbnailLoader.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7C90173FBAB5BE49922FEE8F /* ThumbnailLoader.swift */; };
 		C7C76A8218349F342C997EF3 /* libSvtAv1Enc.3.1.2.dylib in CopyFiles */ = {isa = PBXBuildFile; fileRef = E1504F7272F1FD5A72F1283C /* libSvtAv1Enc.3.1.2.dylib */; };
 		D026E3C1CC1400F0BE799607 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = A99920BFD908E71ECD9BD23F /* Assets.xcassets */; };
 		D06590AC34696AD284D29170 /* libswscale.9.1.100.dylib in CopyFiles */ = {isa = PBXBuildFile; fileRef = 60B99F806D70285528A35A66 /* libswscale.9.1.100.dylib */; };
+		D1C88310805901A23F1CFCAB /* PersistenceTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 228C228752C0BAED2B3E910F /* PersistenceTests.swift */; };
 		D3EBA74D6585BB67E05017DB /* libopus.0.dylib in CopyFiles */ = {isa = PBXBuildFile; fileRef = 2C6511B925E286464B926675 /* libopus.0.dylib */; };
 		D411233E192A5A2A1969AF45 /* FFmpeg.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0386F2CF721E7B3B9C0843C4 /* FFmpeg.swift */; };
 		D6FEC2AC589A8F9CBD9C9D16 /* FramelyApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = B61AEB25A0D305781471BC8D /* FramelyApp.swift */; };
@@ -40,6 +43,16 @@
 		FB222EAE5A31503CD8F170E6 /* libavformat.62.3.100.dylib in CopyFiles */ = {isa = PBXBuildFile; fileRef = 526424A5EDBFFC703E0046B9 /* libavformat.62.3.100.dylib */; };
 		FDD7EE48AF27839F4A42500D /* ffprobe in Resources */ = {isa = PBXBuildFile; fileRef = 97DAFED7FA0EEF3AEBE31DAA /* ffprobe */; };
 /* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		1B9528680409F238CBCCA0B5 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = D2637A896255F27F3F71553C /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = A81F471C7006A9544821D30E;
+			remoteInfo = Framely;
+		};
+/* End PBXContainerItemProxy section */
 
 /* Begin PBXCopyFilesBuildPhase section */
 		E41DB08120111C8840D44B08 /* CopyFiles */ = {
@@ -76,7 +89,9 @@
 		0FCF2A8FCE5270ABCC5FAD57 /* libmp3lame.0.dylib */ = {isa = PBXFileReference; lastKnownFileType = "compiled.mach-o.dylib"; path = libmp3lame.0.dylib; sourceTree = "<group>"; };
 		11D1E6BFD93449641C215861 /* libx265.215.dylib */ = {isa = PBXFileReference; lastKnownFileType = "compiled.mach-o.dylib"; path = libx265.215.dylib; sourceTree = "<group>"; };
 		141B511552AE119048C11BB7 /* libavdevice.62.1.100.dylib */ = {isa = PBXFileReference; lastKnownFileType = "compiled.mach-o.dylib"; path = libavdevice.62.1.100.dylib; sourceTree = "<group>"; };
+		228C228752C0BAED2B3E910F /* PersistenceTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PersistenceTests.swift; sourceTree = "<group>"; };
 		22AFB7303A459B8C3A90EF90 /* Notifier.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Notifier.swift; sourceTree = "<group>"; };
+		23FFD80BB63A58A09BA4E43C /* FramelyTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = FramelyTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		2C6511B925E286464B926675 /* libopus.0.dylib */ = {isa = PBXFileReference; lastKnownFileType = "compiled.mach-o.dylib"; path = libopus.0.dylib; sourceTree = "<group>"; };
 		371B220A14864E6C884A78D5 /* Theme.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Theme.swift; sourceTree = "<group>"; };
 		4E9A3B32C452815CAD3AC07A /* libvpx.11.dylib */ = {isa = PBXFileReference; lastKnownFileType = "compiled.mach-o.dylib"; path = libvpx.11.dylib; sourceTree = "<group>"; };
@@ -93,12 +108,14 @@
 		8DB4E3EEEF5ABC888D876614 /* AppModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppModel.swift; sourceTree = "<group>"; };
 		97DAFED7FA0EEF3AEBE31DAA /* ffprobe */ = {isa = PBXFileReference; path = ffprobe; sourceTree = "<group>"; };
 		A0E433F376017B2D2D0946AF /* libavutil.60.8.100.dylib */ = {isa = PBXFileReference; lastKnownFileType = "compiled.mach-o.dylib"; path = libavutil.60.8.100.dylib; sourceTree = "<group>"; };
+		A197E426F5B9C484C3DDB742 /* CommandBuilderTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CommandBuilderTests.swift; sourceTree = "<group>"; };
 		A99920BFD908E71ECD9BD23F /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		A9B0A16ABB895A6A188C9687 /* SidebarView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SidebarView.swift; sourceTree = "<group>"; };
 		AAD07D43CB09A643D278E17E /* ffmpeg */ = {isa = PBXFileReference; path = ffmpeg; sourceTree = "<group>"; };
 		B61AEB25A0D305781471BC8D /* FramelyApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FramelyApp.swift; sourceTree = "<group>"; };
 		CB72723AACCDD9A839811B3B /* Persistence.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Persistence.swift; sourceTree = "<group>"; };
 		D3FF2A107A7B0C1F53CEC887 /* libavcodec.62.11.100.dylib */ = {isa = PBXFileReference; lastKnownFileType = "compiled.mach-o.dylib"; path = libavcodec.62.11.100.dylib; sourceTree = "<group>"; };
+		D6F62154364C8B05985D9B7D /* ModelsTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ModelsTests.swift; sourceTree = "<group>"; };
 		E1504F7272F1FD5A72F1283C /* libSvtAv1Enc.3.1.2.dylib */ = {isa = PBXFileReference; lastKnownFileType = "compiled.mach-o.dylib"; path = libSvtAv1Enc.3.1.2.dylib; sourceTree = "<group>"; };
 		FA5E34CF89B15C589668F599 /* CommandBuilder.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CommandBuilder.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
@@ -108,6 +125,7 @@
 			isa = PBXGroup;
 			children = (
 				F1E0BFEFBA28FE008997E8A3 /* Framely */,
+				D3641AD92A85BDE43D165A5A /* FramelyTests */,
 				9B77F9BB9F2EED59D4AB24A6 /* Products */,
 			);
 			sourceTree = "<group>";
@@ -134,6 +152,7 @@
 			isa = PBXGroup;
 			children = (
 				0D53323F68F9B5A02D8030BA /* Framely.app */,
+				23FFD80BB63A58A09BA4E43C /* FramelyTests.xctest */,
 			);
 			name = Products;
 			sourceTree = "<group>";
@@ -179,6 +198,16 @@
 			path = Views;
 			sourceTree = "<group>";
 		};
+		D3641AD92A85BDE43D165A5A /* FramelyTests */ = {
+			isa = PBXGroup;
+			children = (
+				A197E426F5B9C484C3DDB742 /* CommandBuilderTests.swift */,
+				D6F62154364C8B05985D9B7D /* ModelsTests.swift */,
+				228C228752C0BAED2B3E910F /* PersistenceTests.swift */,
+			);
+			path = FramelyTests;
+			sourceTree = "<group>";
+		};
 		F1E0BFEFBA28FE008997E8A3 /* Framely */ = {
 			isa = PBXGroup;
 			children = (
@@ -221,6 +250,24 @@
 			productReference = 0D53323F68F9B5A02D8030BA /* Framely.app */;
 			productType = "com.apple.product-type.application";
 		};
+		D48F4E58D0304474BBAC8871 /* FramelyTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 016ADEC2A48FA436CAFC95FD /* Build configuration list for PBXNativeTarget "FramelyTests" */;
+			buildPhases = (
+				6CD77956554156C1A2AC7108 /* Sources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				56EBEC14A0D9CEA50F18518C /* PBXTargetDependency */,
+			);
+			name = FramelyTests;
+			packageProductDependencies = (
+			);
+			productName = FramelyTests;
+			productReference = 23FFD80BB63A58A09BA4E43C /* FramelyTests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
 /* End PBXNativeTarget section */
 
 /* Begin PBXProject section */
@@ -247,6 +294,7 @@
 			projectRoot = "";
 			targets = (
 				A81F471C7006A9544821D30E /* Framely */,
+				D48F4E58D0304474BBAC8871 /* FramelyTests */,
 			);
 		};
 /* End PBXProject section */
@@ -265,6 +313,16 @@
 /* End PBXResourcesBuildPhase section */
 
 /* Begin PBXSourcesBuildPhase section */
+		6CD77956554156C1A2AC7108 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				5CA9CFAF177412F2F756A180 /* CommandBuilderTests.swift in Sources */,
+				C0E776BE9DB9A96417C9E491 /* ModelsTests.swift in Sources */,
+				D1C88310805901A23F1CFCAB /* PersistenceTests.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 		F88A5BE7C813FEE544A1E4C0 /* Sources */ = {
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
@@ -288,6 +346,14 @@
 			runOnlyForDeploymentPostprocessing = 0;
 		};
 /* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		56EBEC14A0D9CEA50F18518C /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = A81F471C7006A9544821D30E /* Framely */;
+			targetProxy = 1B9528680409F238CBCCA0B5 /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
 
 /* Begin XCBuildConfiguration section */
 		0154E44555DD57D400C1CCD3 /* Debug */ = {
@@ -405,6 +471,46 @@
 			};
 			name = Debug;
 		};
+		B868EF13E564E2FECFC96C50 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGNING_REQUIRED = NO;
+				CODE_SIGN_IDENTITY = "-";
+				COMBINE_HIDPI_IMAGES = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+					"@loader_path/../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.jmo.FramelyTests;
+				SDKROOT = macosx;
+				SWIFT_VERSION = 5.10;
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/Framely.app/Contents/MacOS/Framely";
+			};
+			name = Release;
+		};
+		DA39FD4A92DC5F40CF2FCB51 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGNING_REQUIRED = NO;
+				CODE_SIGN_IDENTITY = "-";
+				COMBINE_HIDPI_IMAGES = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+					"@loader_path/../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.jmo.FramelyTests;
+				SDKROOT = macosx;
+				SWIFT_VERSION = 5.10;
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/Framely.app/Contents/MacOS/Framely";
+			};
+			name = Debug;
+		};
 		E98697E1B1A5901D9AD761C4 /* Release */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
@@ -464,6 +570,15 @@
 /* End XCBuildConfiguration section */
 
 /* Begin XCConfigurationList section */
+		016ADEC2A48FA436CAFC95FD /* Build configuration list for PBXNativeTarget "FramelyTests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				DA39FD4A92DC5F40CF2FCB51 /* Debug */,
+				B868EF13E564E2FECFC96C50 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
 		2428EF3A85EBBD64052B1211 /* Build configuration list for PBXProject "Framely" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
