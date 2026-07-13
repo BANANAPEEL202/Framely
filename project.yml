@@ -9,7 +9,15 @@ targets:
     type: application
     platform: macOS
     sources:
-      - Framely
+      - path: Framely
+        excludes:
+          - "Vendor/**"
+      - path: Framely/Vendor/ffmpeg/Resources
+        buildPhase: resources
+      - path: Framely/Vendor/ffmpeg/Frameworks
+        buildPhase:
+          copyFiles:
+            destination: frameworks
     settings:
       base:
         PRODUCT_NAME: Framely

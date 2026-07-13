@@ -7,41 +7,99 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		034B1260FD2539443FC36AD7 /* libavdevice.62.1.100.dylib in CopyFiles */ = {isa = PBXBuildFile; fileRef = 141B511552AE119048C11BB7 /* libavdevice.62.1.100.dylib */; };
+		0A1C749F5FDBFB24E5808C07 /* libvpx.11.dylib in CopyFiles */ = {isa = PBXBuildFile; fileRef = 4E9A3B32C452815CAD3AC07A /* libvpx.11.dylib */; };
 		0DAB27C132A2A00DF746BCAA /* CommandBuilder.swift in Sources */ = {isa = PBXBuildFile; fileRef = FA5E34CF89B15C589668F599 /* CommandBuilder.swift */; };
 		191C71BA8D7B37D3BF0D4421 /* OperationsPanel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7718E292283FE812A36961DA /* OperationsPanel.swift */; };
+		1B47CCB90B1502503BB5A5ED /* libmp3lame.0.dylib in CopyFiles */ = {isa = PBXBuildFile; fileRef = 0FCF2A8FCE5270ABCC5FAD57 /* libmp3lame.0.dylib */; };
+		2BB5313E6622308F4C5525D2 /* libavutil.60.8.100.dylib in CopyFiles */ = {isa = PBXBuildFile; fileRef = A0E433F376017B2D2D0946AF /* libavutil.60.8.100.dylib */; };
 		401ADE25CFAB9E2A4DC785D3 /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 52EF079B79D4BFDECB6CDF7F /* ContentView.swift */; };
 		4A8B14D2EDADA8E29EC40487 /* MetadataLoader.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5A4B4EB6908D77AD10F3A54A /* MetadataLoader.swift */; };
+		4E04F8914EF5CF180E2D4576 /* libx265.215.dylib in CopyFiles */ = {isa = PBXBuildFile; fileRef = 11D1E6BFD93449641C215861 /* libx265.215.dylib */; };
+		580A5769D387466D8A400838 /* ffmpeg in Resources */ = {isa = PBXBuildFile; fileRef = AAD07D43CB09A643D278E17E /* ffmpeg */; };
+		5DF45D6B3930BA0649DFE2AC /* libdav1d.7.dylib in CopyFiles */ = {isa = PBXBuildFile; fileRef = 5BE1D6FFD765D0EC796FC4D8 /* libdav1d.7.dylib */; };
 		63D5D704DDBCF18F6017695F /* Models.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7EC467C77D3F5122D1B7D39A /* Models.swift */; };
 		86473074915DBB3136CD3097 /* SidebarView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A9B0A16ABB895A6A188C9687 /* SidebarView.swift */; };
+		91280E48BEE34F2461CF3FE7 /* libavfilter.11.4.100.dylib in CopyFiles */ = {isa = PBXBuildFile; fileRef = 054104CB45DBAA2BDA4DBF9E /* libavfilter.11.4.100.dylib */; };
 		9EC8A57A4FC2E9647741A081 /* Notifier.swift in Sources */ = {isa = PBXBuildFile; fileRef = 22AFB7303A459B8C3A90EF90 /* Notifier.swift */; };
+		A1E767AB7F4E2828AD7C98CB /* libavcodec.62.11.100.dylib in CopyFiles */ = {isa = PBXBuildFile; fileRef = D3FF2A107A7B0C1F53CEC887 /* libavcodec.62.11.100.dylib */; };
 		A88670202B798CBA72E08E14 /* AppModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8DB4E3EEEF5ABC888D876614 /* AppModel.swift */; };
+		AAAAB976EB42986471C62117 /* libswresample.6.1.100.dylib in CopyFiles */ = {isa = PBXBuildFile; fileRef = 885F0AF612E88241B0FEA105 /* libswresample.6.1.100.dylib */; };
 		B5D5006109E5BC3B4D8F665A /* TransportBar.swift in Sources */ = {isa = PBXBuildFile; fileRef = 78679D26589791632156B4DB /* TransportBar.swift */; };
 		BF556F45C7E92CAFE3CFA2CF /* DetailView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 01407FAB8DD5D2EB0364F2F2 /* DetailView.swift */; };
 		C67C5DBEAF577A0C812F50EC /* ThumbnailLoader.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7C90173FBAB5BE49922FEE8F /* ThumbnailLoader.swift */; };
+		C7C76A8218349F342C997EF3 /* libSvtAv1Enc.3.1.2.dylib in CopyFiles */ = {isa = PBXBuildFile; fileRef = E1504F7272F1FD5A72F1283C /* libSvtAv1Enc.3.1.2.dylib */; };
 		D026E3C1CC1400F0BE799607 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = A99920BFD908E71ECD9BD23F /* Assets.xcassets */; };
+		D06590AC34696AD284D29170 /* libswscale.9.1.100.dylib in CopyFiles */ = {isa = PBXBuildFile; fileRef = 60B99F806D70285528A35A66 /* libswscale.9.1.100.dylib */; };
+		D3EBA74D6585BB67E05017DB /* libopus.0.dylib in CopyFiles */ = {isa = PBXBuildFile; fileRef = 2C6511B925E286464B926675 /* libopus.0.dylib */; };
 		D411233E192A5A2A1969AF45 /* FFmpeg.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0386F2CF721E7B3B9C0843C4 /* FFmpeg.swift */; };
 		D6FEC2AC589A8F9CBD9C9D16 /* FramelyApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = B61AEB25A0D305781471BC8D /* FramelyApp.swift */; };
 		D8E081118D3E9BBFB1470A3A /* Theme.swift in Sources */ = {isa = PBXBuildFile; fileRef = 371B220A14864E6C884A78D5 /* Theme.swift */; };
 		DE97F0964A7EAF74E44F0DF7 /* Persistence.swift in Sources */ = {isa = PBXBuildFile; fileRef = CB72723AACCDD9A839811B3B /* Persistence.swift */; };
+		E6030A3AB27EF8AF5E2DC0FA /* libx264.165.dylib in CopyFiles */ = {isa = PBXBuildFile; fileRef = 0B42250DF750F48D04712ECB /* libx264.165.dylib */; };
+		FB222EAE5A31503CD8F170E6 /* libavformat.62.3.100.dylib in CopyFiles */ = {isa = PBXBuildFile; fileRef = 526424A5EDBFFC703E0046B9 /* libavformat.62.3.100.dylib */; };
+		FDD7EE48AF27839F4A42500D /* ffprobe in Resources */ = {isa = PBXBuildFile; fileRef = 97DAFED7FA0EEF3AEBE31DAA /* ffprobe */; };
 /* End PBXBuildFile section */
+
+/* Begin PBXCopyFilesBuildPhase section */
+		E41DB08120111C8840D44B08 /* CopyFiles */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "";
+			dstSubfolderSpec = 10;
+			files = (
+				C7C76A8218349F342C997EF3 /* libSvtAv1Enc.3.1.2.dylib in CopyFiles */,
+				A1E767AB7F4E2828AD7C98CB /* libavcodec.62.11.100.dylib in CopyFiles */,
+				034B1260FD2539443FC36AD7 /* libavdevice.62.1.100.dylib in CopyFiles */,
+				91280E48BEE34F2461CF3FE7 /* libavfilter.11.4.100.dylib in CopyFiles */,
+				FB222EAE5A31503CD8F170E6 /* libavformat.62.3.100.dylib in CopyFiles */,
+				2BB5313E6622308F4C5525D2 /* libavutil.60.8.100.dylib in CopyFiles */,
+				5DF45D6B3930BA0649DFE2AC /* libdav1d.7.dylib in CopyFiles */,
+				1B47CCB90B1502503BB5A5ED /* libmp3lame.0.dylib in CopyFiles */,
+				D3EBA74D6585BB67E05017DB /* libopus.0.dylib in CopyFiles */,
+				AAAAB976EB42986471C62117 /* libswresample.6.1.100.dylib in CopyFiles */,
+				D06590AC34696AD284D29170 /* libswscale.9.1.100.dylib in CopyFiles */,
+				0A1C749F5FDBFB24E5808C07 /* libvpx.11.dylib in CopyFiles */,
+				E6030A3AB27EF8AF5E2DC0FA /* libx264.165.dylib in CopyFiles */,
+				4E04F8914EF5CF180E2D4576 /* libx265.215.dylib in CopyFiles */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXCopyFilesBuildPhase section */
 
 /* Begin PBXFileReference section */
 		01407FAB8DD5D2EB0364F2F2 /* DetailView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DetailView.swift; sourceTree = "<group>"; };
 		0386F2CF721E7B3B9C0843C4 /* FFmpeg.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FFmpeg.swift; sourceTree = "<group>"; };
+		054104CB45DBAA2BDA4DBF9E /* libavfilter.11.4.100.dylib */ = {isa = PBXFileReference; lastKnownFileType = "compiled.mach-o.dylib"; path = libavfilter.11.4.100.dylib; sourceTree = "<group>"; };
+		0B42250DF750F48D04712ECB /* libx264.165.dylib */ = {isa = PBXFileReference; lastKnownFileType = "compiled.mach-o.dylib"; path = libx264.165.dylib; sourceTree = "<group>"; };
 		0D53323F68F9B5A02D8030BA /* Framely.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Framely.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		0FCF2A8FCE5270ABCC5FAD57 /* libmp3lame.0.dylib */ = {isa = PBXFileReference; lastKnownFileType = "compiled.mach-o.dylib"; path = libmp3lame.0.dylib; sourceTree = "<group>"; };
+		11D1E6BFD93449641C215861 /* libx265.215.dylib */ = {isa = PBXFileReference; lastKnownFileType = "compiled.mach-o.dylib"; path = libx265.215.dylib; sourceTree = "<group>"; };
+		141B511552AE119048C11BB7 /* libavdevice.62.1.100.dylib */ = {isa = PBXFileReference; lastKnownFileType = "compiled.mach-o.dylib"; path = libavdevice.62.1.100.dylib; sourceTree = "<group>"; };
 		22AFB7303A459B8C3A90EF90 /* Notifier.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Notifier.swift; sourceTree = "<group>"; };
+		2C6511B925E286464B926675 /* libopus.0.dylib */ = {isa = PBXFileReference; lastKnownFileType = "compiled.mach-o.dylib"; path = libopus.0.dylib; sourceTree = "<group>"; };
 		371B220A14864E6C884A78D5 /* Theme.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Theme.swift; sourceTree = "<group>"; };
+		4E9A3B32C452815CAD3AC07A /* libvpx.11.dylib */ = {isa = PBXFileReference; lastKnownFileType = "compiled.mach-o.dylib"; path = libvpx.11.dylib; sourceTree = "<group>"; };
+		526424A5EDBFFC703E0046B9 /* libavformat.62.3.100.dylib */ = {isa = PBXFileReference; lastKnownFileType = "compiled.mach-o.dylib"; path = libavformat.62.3.100.dylib; sourceTree = "<group>"; };
 		52EF079B79D4BFDECB6CDF7F /* ContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentView.swift; sourceTree = "<group>"; };
 		5A4B4EB6908D77AD10F3A54A /* MetadataLoader.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MetadataLoader.swift; sourceTree = "<group>"; };
+		5BE1D6FFD765D0EC796FC4D8 /* libdav1d.7.dylib */ = {isa = PBXFileReference; lastKnownFileType = "compiled.mach-o.dylib"; path = libdav1d.7.dylib; sourceTree = "<group>"; };
+		60B99F806D70285528A35A66 /* libswscale.9.1.100.dylib */ = {isa = PBXFileReference; lastKnownFileType = "compiled.mach-o.dylib"; path = libswscale.9.1.100.dylib; sourceTree = "<group>"; };
 		7718E292283FE812A36961DA /* OperationsPanel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OperationsPanel.swift; sourceTree = "<group>"; };
 		78679D26589791632156B4DB /* TransportBar.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TransportBar.swift; sourceTree = "<group>"; };
 		7C90173FBAB5BE49922FEE8F /* ThumbnailLoader.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ThumbnailLoader.swift; sourceTree = "<group>"; };
 		7EC467C77D3F5122D1B7D39A /* Models.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Models.swift; sourceTree = "<group>"; };
+		885F0AF612E88241B0FEA105 /* libswresample.6.1.100.dylib */ = {isa = PBXFileReference; lastKnownFileType = "compiled.mach-o.dylib"; path = libswresample.6.1.100.dylib; sourceTree = "<group>"; };
 		8DB4E3EEEF5ABC888D876614 /* AppModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppModel.swift; sourceTree = "<group>"; };
+		97DAFED7FA0EEF3AEBE31DAA /* ffprobe */ = {isa = PBXFileReference; path = ffprobe; sourceTree = "<group>"; };
+		A0E433F376017B2D2D0946AF /* libavutil.60.8.100.dylib */ = {isa = PBXFileReference; lastKnownFileType = "compiled.mach-o.dylib"; path = libavutil.60.8.100.dylib; sourceTree = "<group>"; };
 		A99920BFD908E71ECD9BD23F /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		A9B0A16ABB895A6A188C9687 /* SidebarView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SidebarView.swift; sourceTree = "<group>"; };
+		AAD07D43CB09A643D278E17E /* ffmpeg */ = {isa = PBXFileReference; path = ffmpeg; sourceTree = "<group>"; };
 		B61AEB25A0D305781471BC8D /* FramelyApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FramelyApp.swift; sourceTree = "<group>"; };
 		CB72723AACCDD9A839811B3B /* Persistence.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Persistence.swift; sourceTree = "<group>"; };
+		D3FF2A107A7B0C1F53CEC887 /* libavcodec.62.11.100.dylib */ = {isa = PBXFileReference; lastKnownFileType = "compiled.mach-o.dylib"; path = libavcodec.62.11.100.dylib; sourceTree = "<group>"; };
+		E1504F7272F1FD5A72F1283C /* libSvtAv1Enc.3.1.2.dylib */ = {isa = PBXFileReference; lastKnownFileType = "compiled.mach-o.dylib"; path = libSvtAv1Enc.3.1.2.dylib; sourceTree = "<group>"; };
 		FA5E34CF89B15C589668F599 /* CommandBuilder.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CommandBuilder.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
@@ -54,12 +112,59 @@
 			);
 			sourceTree = "<group>";
 		};
+		3C1ED345F072F72F39D6263A /* Resources */ = {
+			isa = PBXGroup;
+			children = (
+				AAD07D43CB09A643D278E17E /* ffmpeg */,
+				97DAFED7FA0EEF3AEBE31DAA /* ffprobe */,
+			);
+			path = Resources;
+			sourceTree = "<group>";
+		};
+		7B7D248FF78E71767F5C7A50 /* ffmpeg */ = {
+			isa = PBXGroup;
+			children = (
+				C4A14332D6A34D768CC40F76 /* Frameworks */,
+				3C1ED345F072F72F39D6263A /* Resources */,
+			);
+			path = ffmpeg;
+			sourceTree = "<group>";
+		};
 		9B77F9BB9F2EED59D4AB24A6 /* Products */ = {
 			isa = PBXGroup;
 			children = (
 				0D53323F68F9B5A02D8030BA /* Framely.app */,
 			);
 			name = Products;
+			sourceTree = "<group>";
+		};
+		A4E5A9AA9496E65511C67FC7 /* Vendor */ = {
+			isa = PBXGroup;
+			children = (
+				7B7D248FF78E71767F5C7A50 /* ffmpeg */,
+			);
+			path = Vendor;
+			sourceTree = "<group>";
+		};
+		C4A14332D6A34D768CC40F76 /* Frameworks */ = {
+			isa = PBXGroup;
+			children = (
+				D3FF2A107A7B0C1F53CEC887 /* libavcodec.62.11.100.dylib */,
+				141B511552AE119048C11BB7 /* libavdevice.62.1.100.dylib */,
+				054104CB45DBAA2BDA4DBF9E /* libavfilter.11.4.100.dylib */,
+				526424A5EDBFFC703E0046B9 /* libavformat.62.3.100.dylib */,
+				A0E433F376017B2D2D0946AF /* libavutil.60.8.100.dylib */,
+				5BE1D6FFD765D0EC796FC4D8 /* libdav1d.7.dylib */,
+				0FCF2A8FCE5270ABCC5FAD57 /* libmp3lame.0.dylib */,
+				2C6511B925E286464B926675 /* libopus.0.dylib */,
+				E1504F7272F1FD5A72F1283C /* libSvtAv1Enc.3.1.2.dylib */,
+				885F0AF612E88241B0FEA105 /* libswresample.6.1.100.dylib */,
+				60B99F806D70285528A35A66 /* libswscale.9.1.100.dylib */,
+				4E9A3B32C452815CAD3AC07A /* libvpx.11.dylib */,
+				0B42250DF750F48D04712ECB /* libx264.165.dylib */,
+				11D1E6BFD93449641C215861 /* libx265.215.dylib */,
+			);
+			path = Frameworks;
 			sourceTree = "<group>";
 		};
 		CC1BC9C17436A0F1A44711E8 /* Views */ = {
@@ -88,6 +193,7 @@
 				CB72723AACCDD9A839811B3B /* Persistence.swift */,
 				371B220A14864E6C884A78D5 /* Theme.swift */,
 				7C90173FBAB5BE49922FEE8F /* ThumbnailLoader.swift */,
+				A4E5A9AA9496E65511C67FC7 /* Vendor */,
 				CC1BC9C17436A0F1A44711E8 /* Views */,
 			);
 			path = Framely;
@@ -102,6 +208,7 @@
 			buildPhases = (
 				F88A5BE7C813FEE544A1E4C0 /* Sources */,
 				BD68984EFB16731A20E8129B /* Resources */,
+				E41DB08120111C8840D44B08 /* CopyFiles */,
 			);
 			buildRules = (
 			);
@@ -150,6 +257,8 @@
 			buildActionMask = 2147483647;
 			files = (
 				D026E3C1CC1400F0BE799607 /* Assets.xcassets in Resources */,
+				580A5769D387466D8A400838 /* ffmpeg in Resources */,
+				FDD7EE48AF27839F4A42500D /* ffprobe in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
