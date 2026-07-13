@@ -5,6 +5,8 @@ format/size/length/fps/resolution at a glance, then compress it, convert the
 container, change resolution or frame rate, trim the front/back, or extract
 just the audio.
 
+<img width="800" height="500" alt="Framely Mockup" src="https://github.com/user-attachments/assets/49186da8-bb0e-4f88-bfa3-2ece8838714d" />
+
 ## Features
 
 - Drag-and-drop import with a live "Recent" list of in-progress and
