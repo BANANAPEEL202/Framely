@@ -2,6 +2,7 @@ import SwiftUI
 
 /// Home screen (design 6a): drop zone on top, "Recent" task list below.
 /// Clicking an editable video reopens the editor; a done task reveals in Finder.
+@MainActor
 struct HomeView: View {
     @Bindable var model: AppModel
     @Binding var showingImporter: Bool

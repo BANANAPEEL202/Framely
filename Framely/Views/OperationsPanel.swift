@@ -3,6 +3,7 @@ import SwiftUI
 /// Editor sheet right column ("Export Dialog Redesign"): output name,
 /// format/quality/resolution/fps segmented tracks, audio controls, export
 /// button. Sits on its own panel background (Theme.panel, see DetailView).
+@MainActor
 struct ExportPanel: View {
     @Bindable var model: AppModel
     @Bindable var item: VideoItem

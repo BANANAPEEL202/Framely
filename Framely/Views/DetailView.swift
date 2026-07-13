@@ -4,6 +4,7 @@ import SwiftUI
 /// Editor overlay sheet: no title bar — just a floating close button over the
 /// top-right corner. Filename+stats/player/transport on the left, export
 /// settings column on the right in its own slightly-raised panel.
+@MainActor
 struct EditorSheet: View {
     @Bindable var model: AppModel
     @Bindable var item: VideoItem

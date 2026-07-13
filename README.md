@@ -35,7 +35,7 @@ just the audio.
 
 ```
 brew install xcodegen
-xcodegen generate
+./scripts/generate-project.sh
 xcodebuild -project Framely.xcodeproj -scheme Framely -configuration Release build
 ```
 
