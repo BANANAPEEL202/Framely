@@ -22,8 +22,8 @@ targets:
       base:
         PRODUCT_NAME: Framely
         PRODUCT_BUNDLE_IDENTIFIER: com.jmo.Framely
-        MARKETING_VERSION: "1.0"
-        CURRENT_PROJECT_VERSION: "1"
+        MARKETING_VERSION: "1.1.0"
+        CURRENT_PROJECT_VERSION: "2"
         SWIFT_VERSION: "5.10"
         ENABLE_APP_SANDBOX: NO
         ENABLE_HARDENED_RUNTIME: NO

@@ -27,6 +27,7 @@
 		A88670202B798CBA72E08E14 /* AppModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8DB4E3EEEF5ABC888D876614 /* AppModel.swift */; };
 		AAAAB976EB42986471C62117 /* libswresample.6.1.100.dylib in CopyFiles */ = {isa = PBXBuildFile; fileRef = 885F0AF612E88241B0FEA105 /* libswresample.6.1.100.dylib */; };
 		B5D5006109E5BC3B4D8F665A /* TransportBar.swift in Sources */ = {isa = PBXBuildFile; fileRef = 78679D26589791632156B4DB /* TransportBar.swift */; };
+		B9A8122B60F30EDD9C9A8FA9 /* BatchTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1754A43D8102D28B96272C2D /* BatchTests.swift */; };
 		BF556F45C7E92CAFE3CFA2CF /* DetailView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 01407FAB8DD5D2EB0364F2F2 /* DetailView.swift */; };
 		C0E776BE9DB9A96417C9E491 /* ModelsTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = D6F62154364C8B05985D9B7D /* ModelsTests.swift */; };
 		C67C5DBEAF577A0C812F50EC /* ThumbnailLoader.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7C90173FBAB5BE49922FEE8F /* ThumbnailLoader.swift */; };
@@ -89,6 +90,7 @@
 		0FCF2A8FCE5270ABCC5FAD57 /* libmp3lame.0.dylib */ = {isa = PBXFileReference; lastKnownFileType = "compiled.mach-o.dylib"; path = libmp3lame.0.dylib; sourceTree = "<group>"; };
 		11D1E6BFD93449641C215861 /* libx265.215.dylib */ = {isa = PBXFileReference; lastKnownFileType = "compiled.mach-o.dylib"; path = libx265.215.dylib; sourceTree = "<group>"; };
 		141B511552AE119048C11BB7 /* libavdevice.62.1.100.dylib */ = {isa = PBXFileReference; lastKnownFileType = "compiled.mach-o.dylib"; path = libavdevice.62.1.100.dylib; sourceTree = "<group>"; };
+		1754A43D8102D28B96272C2D /* BatchTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BatchTests.swift; sourceTree = "<group>"; };
 		228C228752C0BAED2B3E910F /* PersistenceTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PersistenceTests.swift; sourceTree = "<group>"; };
 		22AFB7303A459B8C3A90EF90 /* Notifier.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Notifier.swift; sourceTree = "<group>"; };
 		23FFD80BB63A58A09BA4E43C /* FramelyTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = FramelyTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
@@ -201,6 +203,7 @@
 		D3641AD92A85BDE43D165A5A /* FramelyTests */ = {
 			isa = PBXGroup;
 			children = (
+				1754A43D8102D28B96272C2D /* BatchTests.swift */,
 				A197E426F5B9C484C3DDB742 /* CommandBuilderTests.swift */,
 				D6F62154364C8B05985D9B7D /* ModelsTests.swift */,
 				228C228752C0BAED2B3E910F /* PersistenceTests.swift */,
@@ -317,6 +320,7 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				B9A8122B60F30EDD9C9A8FA9 /* BatchTests.swift in Sources */,
 				5CA9CFAF177412F2F756A180 /* CommandBuilderTests.swift in Sources */,
 				C0E776BE9DB9A96417C9E491 /* ModelsTests.swift in Sources */,
 				D1C88310805901A23F1CFCAB /* PersistenceTests.swift in Sources */,
@@ -363,7 +367,7 @@
 				CODE_SIGNING_REQUIRED = NO;
 				CODE_SIGN_IDENTITY = "-";
 				COMBINE_HIDPI_IMAGES = YES;
-				CURRENT_PROJECT_VERSION = 1;
+				CURRENT_PROJECT_VERSION = 2;
 				ENABLE_APP_SANDBOX = NO;
 				ENABLE_HARDENED_RUNTIME = NO;
 				GENERATE_INFOPLIST_FILE = YES;
@@ -374,7 +378,7 @@
 					"$(inherited)",
 					"@executable_path/../Frameworks",
 				);
-				MARKETING_VERSION = 1.0;
+				MARKETING_VERSION = 1.1.0;
 				PRODUCT_BUNDLE_IDENTIFIER = com.jmo.Framely;
 				PRODUCT_NAME = Framely;
 				SDKROOT = macosx;
@@ -389,7 +393,7 @@
 				CODE_SIGNING_REQUIRED = NO;
 				CODE_SIGN_IDENTITY = "-";
 				COMBINE_HIDPI_IMAGES = YES;
-				CURRENT_PROJECT_VERSION = 1;
+				CURRENT_PROJECT_VERSION = 2;
 				ENABLE_APP_SANDBOX = NO;
 				ENABLE_HARDENED_RUNTIME = NO;
 				GENERATE_INFOPLIST_FILE = YES;
@@ -400,7 +404,7 @@
 					"$(inherited)",
 					"@executable_path/../Frameworks",
 				);
-				MARKETING_VERSION = 1.0;
+				MARKETING_VERSION = 1.1.0;
 				PRODUCT_BUNDLE_IDENTIFIER = com.jmo.Framely;
 				PRODUCT_NAME = Framely;
 				SDKROOT = macosx;

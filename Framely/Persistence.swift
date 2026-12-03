@@ -37,7 +37,13 @@ enum Persistence {
         return dir.appendingPathComponent("recent.json")
     }
 
+    /// True inside the unit-test host. Async work a test started (metadata
+    /// loads that persist when they finish) can outlive the test's override,
+    /// so saving to the real file is refused outright while tests run.
+    private static let isRunningTests = NSClassFromString("XCTestCase") != nil
+
     static func save(items: [VideoItem], records: [TaskRecord]) {
+        if directoryOverride == nil, isRunningTests { return }
         let state = PersistedState(
             items: items
                 .filter { !$0.isRunning }

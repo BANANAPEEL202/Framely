@@ -17,6 +17,8 @@ just the audio.
 - Export settings: format (MP4/MOV/MKV/WebM/GIF), quality, resolution, frame
   rate, remove-audio, and trim.
 - Extract audio as a separate file (MP3/M4A/WAV)
+- Batch export: drop several videos (or ⌘/⇧-click them in Recent) to export
+  them together with shared settings, up to 3 at a time
 - Hardware-accelerated encoding (VideoToolbox); cancel a running export any time
 
 

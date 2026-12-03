@@ -150,7 +150,7 @@ enum AudioFormat: String, CaseIterable, Identifiable, Codable {
     var id: String { rawValue }
 }
 
-struct OperationSettings: Codable {
+struct OperationSettings: Codable, Equatable {
     var format: OutputFormat = .mp4
     var quality: QualityPreset = .original
     var targetSizeMB: Double = 25
@@ -159,7 +159,19 @@ struct OperationSettings: Codable {
     var removeAudio: Bool = false
     var trimStart: Double = 0
     var trimEnd: Double = 0   // set to duration when metadata loads
-    var outputName: String = ""   // without extension; empty = "<source>_processed"
+    var outputName: String = ""   // without extension; empty = "<source>_compressed"
+
+    /// Copies the settings a batch shares across all its clips (format,
+    /// quality, resolution, frame rate, audio) — leaving trim and output
+    /// name alone, since those belong to each clip.
+    mutating func adoptShared(from other: OperationSettings) {
+        format = other.format
+        quality = other.quality
+        targetSizeMB = other.targetSizeMB
+        scale = other.scale
+        fps = other.fps
+        removeAudio = other.removeAudio
+    }
 }
 
 struct ExportProgress: Equatable, Sendable {
@@ -182,6 +194,11 @@ struct ExportProgress: Equatable, Sendable {
 enum JobState: Equatable {
     case idle
     case loadingMetadata
+    /// Part of a batch export, waiting for the clip ahead of it to finish.
+    case queued
+    /// The user stopped the export (or took it out of the queue). Editable
+    /// and exportable again, like idle — just labelled so it's clear why.
+    case cancelled
     case running(ExportProgress)
     case failed(message: String)
 }
@@ -218,10 +235,26 @@ final class VideoItem: Identifiable {
 
     var displayName: String { url.lastPathComponent }
 
+    /// Added to the source name for exports (single and batch alike).
+    static let defaultSuffix = "_compressed"
+
     var isRunning: Bool {
         if case .running = state { return true }
         return false
     }
+
+    var isQueued: Bool { state == .queued }
+
+    /// Set when the user cancels a running export. ffmpeg traps the stop
+    /// signal and exits with an ordinary error code, so the exit alone
+    /// can't tell a cancel from a real failure.
+    var cancelRequested = false
+
+    /// Loaded and not busy: can be exported.
+    var isReady: Bool { state == .idle || state == .cancelled }
+
+    /// Running or waiting its turn — either way it can't be edited.
+    var isBusy: Bool { isRunning || isQueued }
 
     var isFailed: Bool {
         if case .failed = state { return true }

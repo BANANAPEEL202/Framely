@@ -8,6 +8,8 @@ import SwiftUI
 struct EditorSheet: View {
     @Bindable var model: AppModel
     @Bindable var item: VideoItem
+    /// Opens the file picker; picked videos join this editor as a batch.
+    let onAddClips: () -> Void
     @State private var player: AVPlayer?
     @State private var currentTime: Double = 0
     @State private var isPlaying = false
@@ -17,11 +19,20 @@ struct EditorSheet: View {
     var body: some View {
         HStack(alignment: .top, spacing: 0) {
             VStack(alignment: .leading, spacing: 0) {
-                Text(item.displayName)
-                    .font(.system(size: 16, weight: .semibold))
-                    .foregroundStyle(Theme.textPrimary)
-                    .lineLimit(1)
-                    .truncationMode(.middle)
+                HStack(alignment: .firstTextBaseline, spacing: 8) {
+                    Text(item.displayName)
+                        .font(.system(size: 16, weight: .semibold))
+                        .foregroundStyle(Theme.textPrimary)
+                        .lineLimit(1)
+                        .truncationMode(.middle)
+                    if model.isBatch, let index = model.batchIDs.firstIndex(of: item.id) {
+                        Text("\(index + 1) of \(model.batchItems.count)")
+                            .font(.system(size: 12))
+                            .monospacedDigit()
+                            .foregroundStyle(Theme.textSecondary)
+                            .fixedSize()
+                    }
+                }
                 Text(subtitle)
                     .font(.system(size: 11.5))
                     .monospacedDigit()
@@ -40,6 +51,10 @@ struct EditorSheet: View {
                     onTogglePlay: togglePlay,
                     onSeek: seek)
                     .padding(.top, 16)
+                if model.isBatch {
+                    ClipStrip(model: model, currentID: item.id, onAdd: onAddClips)
+                        .padding(.top, 14)
+                }
             }
             .padding(.top, 22)
             .padding(.leading, 24)
@@ -66,7 +81,7 @@ struct EditorSheet: View {
         .frame(maxWidth: .infinity, maxHeight: .infinity)
         .background(Theme.bg, in: RoundedRectangle(cornerRadius: 14))
         .overlay(alignment: .topTrailing) {
-            CloseButton { model.editingID = nil }
+            CloseButton { model.closeEditor() }
                 .padding(14)
         }
         .clipped()
@@ -141,6 +156,124 @@ struct EditorSheet: View {
         timeObserver = nil
         player?.pause()
         player = nil
+    }
+}
+
+/// Thumbnails of every clip in a batch, under the player: click one to
+/// preview/trim it, × takes it out, + adds more through the file picker.
+private struct ClipStrip: View {
+    @Bindable var model: AppModel
+    let currentID: VideoItem.ID
+    let onAdd: () -> Void
+
+    var body: some View {
+        VStack(spacing: 0) {
+            Rectangle().fill(Theme.panelBorder).frame(height: 1)
+            ScrollView(.horizontal, showsIndicators: false) {
+                HStack(alignment: .top, spacing: 10) {
+                    ForEach(model.batchItems) { clip in
+                        ClipThumb(
+                            clip: clip,
+                            selected: clip.id == currentID,
+                            onSelect: { model.editingID = clip.id },
+                            onRemove: { model.remove(clip) })
+                    }
+                    AddClipTile(action: onAdd)
+                }
+                // Room for the × badge that hangs off each thumb's corner.
+                .padding(.top, 8)
+                .padding(.horizontal, 4)
+            }
+            .padding(.top, 4)
+        }
+    }
+}
+
+private struct ClipThumb: View {
+    let clip: VideoItem
+    let selected: Bool
+    let onSelect: () -> Void
+    let onRemove: () -> Void
+    @State private var hovering = false
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 4) {
+            Group {
+                if let poster = clip.poster {
+                    Image(decorative: poster, scale: 1)
+                        .resizable()
+                        .aspectRatio(contentMode: .fill)
+                } else {
+                    ZStack {
+                        Theme.inset
+                        Image(systemName: clip.isFailed ? "exclamationmark.triangle" : "film")
+                            .font(.system(size: 13))
+                            .foregroundStyle(clip.isFailed ? Theme.dangerText : Theme.textSecondary)
+                    }
+                }
+            }
+            .frame(width: 76, height: 44)
+            .clipShape(RoundedRectangle(cornerRadius: 6))
+            .overlay(
+                RoundedRectangle(cornerRadius: 7)
+                    .strokeBorder(Theme.accent, lineWidth: 2)
+                    .padding(-3)
+                    .opacity(selected ? 1 : 0))
+            .overlay(alignment: .topTrailing) {
+                Button(action: onRemove) {
+                    Image(systemName: "xmark")
+                        .font(.system(size: 8, weight: .bold))
+                        .foregroundStyle(Theme.textSecondary)
+                        .frame(width: 17, height: 17)
+                        .background(Theme.card, in: Circle())
+                        .shadow(color: .black.opacity(0.15), radius: 1.5, y: 0.5)
+                }
+                .buttonStyle(.plain)
+                .offset(x: 6, y: -6)
+                .opacity(hovering ? 1 : 0)
+                .help("Remove from batch")
+            }
+            Text(clip.url.deletingPathExtension().lastPathComponent)
+                .font(.system(size: 11, weight: selected ? .medium : .regular))
+                .foregroundStyle(selected ? Theme.textPrimary : Theme.textSecondary)
+                .lineLimit(1)
+                .truncationMode(.middle)
+                .frame(width: 76, alignment: .leading)
+        }
+        .contentShape(Rectangle())
+        .onTapGesture(perform: onSelect)
+        .onHover { hovering = $0 }
+        .animation(.easeOut(duration: 0.12), value: hovering)
+        .animation(.easeOut(duration: 0.15), value: selected)
+        .help(clip.displayName)
+    }
+}
+
+private struct AddClipTile: View {
+    let action: () -> Void
+    @State private var hovering = false
+
+    var body: some View {
+        Button(action: action) {
+            VStack(alignment: .leading, spacing: 4) {
+                Image(systemName: "plus")
+                    .font(.system(size: 13, weight: .medium))
+                    .foregroundStyle(Theme.accent)
+                    .frame(width: 76, height: 44)
+                    .background(
+                        RoundedRectangle(cornerRadius: 6)
+                            .strokeBorder(
+                                hovering ? Theme.accent : Color(hex: 0xC4C6CF),
+                                style: StrokeStyle(lineWidth: 1.5, dash: [5, 4])))
+                Text("Add")
+                    .font(.system(size: 11))
+                    .foregroundStyle(Theme.textSecondary)
+            }
+            .contentShape(Rectangle())
+        }
+        .buttonStyle(.plain)
+        .onHover { hovering = $0 }
+        .help("Add videos to this batch")
     }
 }
 
