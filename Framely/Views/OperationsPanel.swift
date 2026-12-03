@@ -31,16 +31,27 @@ struct ExportPanel: View {
             Spacer(minLength: 4)
 
             VStack(spacing: 6) {
-                Button("Export Video") { model.process(item) }
+                if model.isBatch {
+                    Button(batchReady.count == 1 ? "Export 1 video" : "Export \(batchReady.count) videos") {
+                        model.exportBatch()
+                    }
                     .buttonStyle(PrimaryButtonStyle())
-                    .disabled(extractExpanded || item.state == .loadingMetadata)
+                    .disabled(batchReady.isEmpty
+                              || model.batchItems.contains { $0.state == .loadingMetadata })
+                } else {
+                    Button("Export Video") { model.process(item) }
+                        .buttonStyle(PrimaryButtonStyle())
+                        .disabled(extractExpanded || item.state == .loadingMetadata)
+                }
                 // Fixed-height slot for all three states (remux note / size
                 // estimate / nothing): the ±% badge popping in or out while
                 // scrubbing the trim slider must never change the panel's
                 // size — the window minimum tracks content size, so a
                 // transient reflow here visibly resized the whole window.
                 Group {
-                    if CommandBuilder.canRemux(item),
+                    if model.isBatch {
+                        batchEstimate
+                    } else if CommandBuilder.canRemux(item),
                        [.mp4, .mov, .mkv].contains(item.settings.format) {
                         Text("No re-encode needed")
                             .font(.system(size: 11))
@@ -62,6 +73,65 @@ struct ExportPanel: View {
             }
             .opacity(extractExpanded ? 0.4 : 1)
             .animation(.easeOut(duration: 0.15), value: extractExpanded)
+        }
+        // Batch: whatever is picked here applies to every clip.
+        .onChange(of: item.settings) { model.shareSettings(from: item) }
+    }
+
+    /// Settings → "Replace the original" (as of when this editor opened).
+    /// Batch clips that will actually export (skips unreadable ones).
+    private var batchReady: [VideoItem] {
+        model.batchItems.filter(\.isReady)
+    }
+
+    /// Sum of each clip's own estimate vs. the clips' combined size.
+    @ViewBuilder
+    private var batchEstimate: some View {
+        let clips = batchReady
+        let estimates = clips.compactMap(\.estimatedOutputBytes)
+        if clips.allSatisfy({ CommandBuilder.canRemux($0) }),
+           [.mp4, .mov, .mkv].contains(item.settings.format) {
+            Text("No re-encode needed")
+                .font(.system(size: 11))
+                .foregroundStyle(Theme.textSecondary)
+        } else if !clips.isEmpty, estimates.count == clips.count {
+            let source = clips.reduce(Int64(0)) { $0 + $1.metadata.fileSizeBytes }
+            let estimate = estimates.reduce(0, +)
+            HStack(spacing: 6) {
+                Text("Est. \(ByteCountFormatter.string(fromByteCount: source, countStyle: .file)) → \(ByteCountFormatter.string(fromByteCount: estimate, countStyle: .file))")
+                    .font(.system(size: 11))
+                    .monospacedDigit()
+                    .foregroundStyle(Theme.textSecondary)
+                if let pct = sizeChangeText(from: source, to: estimate) {
+                    SizeChangeBadge(text: pct)
+                }
+            }
+        }
+    }
+
+    /// Batch name field: one suffix added to every clip's own name.
+    private var batchNameField: some View {
+        VStack(alignment: .leading, spacing: 6) {
+            SectionLabel(text: "File names")
+            HStack(spacing: 4) {
+                Text("name")
+                    .font(.system(size: 12))
+                    .foregroundStyle(Theme.textSecondary)
+                    .fixedSize()
+                TextField("_compressed", text: $model.batchSuffix)
+                    .textFieldStyle(.plain)
+                    .font(.system(size: 12))
+                    .foregroundStyle(Theme.textPrimary)
+                    .padding(.horizontal, 8)
+                    .frame(height: PillRow<OutputFormat>.height)
+                    .background(Theme.card, in: RoundedRectangle(cornerRadius: 8))
+                    .focused(fileNameFocused)
+                Text(".\(item.settings.format.rawValue)")
+                    .font(.system(size: 12))
+                    .foregroundStyle(Theme.textSecondary)
+                    .lineLimit(1)
+                    .fixedSize()
+            }
         }
     }
 
@@ -126,7 +196,11 @@ struct ExportPanel: View {
             // Height explicitly matched to PillRow.height so it lines up
             // with the selector next to it.
             Button {
-                model.extractAudio(item, format: audioFormat)
+                if model.isBatch {
+                    model.extractAudioBatch(format: audioFormat)
+                } else {
+                    model.extractAudio(item, format: audioFormat)
+                }
             } label: {
                 Image(systemName: "waveform")
                     .font(.system(size: 13, weight: .semibold))
@@ -136,8 +210,12 @@ struct ExportPanel: View {
                     .contentShape(Rectangle())
             }
             .buttonStyle(.plain)
-            .disabled(item.state == .loadingMetadata)
-            .help("Save as a separate audio file")
+            .disabled(model.isBatch
+                      ? batchReady.isEmpty || model.batchItems.contains { $0.state == .loadingMetadata }
+                      : item.state == .loadingMetadata)
+            .help(model.isBatch
+                  ? "Save each clip's audio as a separate file"
+                  : "Save as a separate audio file")
         }
         .padding(10)
         .background(
@@ -163,6 +241,9 @@ struct ExportPanel: View {
             // Flat, like Format/Quality below — not boxed with its own card,
             // since the name field isn't really a distinct "setting" the way
             // Remove Audio / Extract Audio are.
+            if model.isBatch {
+                batchNameField
+            } else {
             VStack(alignment: .leading, spacing: 6) {
                 SectionLabel(text: "File name")
                 HStack(spacing: 4) {
@@ -187,6 +268,7 @@ struct ExportPanel: View {
                         .lineLimit(1)
                         .fixedSize()
                 }
+            }
             }
 
             VStack(alignment: .leading, spacing: 6) {

@@ -154,6 +154,23 @@ struct PrimaryButtonStyle: ButtonStyle {
     }
 }
 
+/// Small filled primary button — same blue as PrimaryButtonStyle, sized to
+/// sit inline in a header row instead of spanning the full width.
+struct CompactPrimaryButtonStyle: ButtonStyle {
+    func makeBody(configuration: Configuration) -> some View {
+        configuration.label
+            .font(.system(size: 12, weight: .semibold))
+            .foregroundStyle(Theme.accentText)
+            .padding(.horizontal, 16)
+            .padding(.vertical, 6)
+            .background(
+                Theme.accent.opacity(configuration.isPressed ? 0.8 : 1),
+                in: RoundedRectangle(cornerRadius: 8))
+            .scaleEffect(configuration.isPressed ? 0.97 : 1)
+            .animation(.easeOut(duration: 0.12), value: configuration.isPressed)
+    }
+}
+
 /// Quiet outlined secondary button — no fill, just a hairline border.
 struct SecondaryButtonStyle: ButtonStyle {
     func makeBody(configuration: Configuration) -> some View {

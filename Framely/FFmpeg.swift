@@ -1,6 +1,6 @@
 import Foundation
 
-enum FFmpegError: LocalizedError {
+enum FFmpegError: LocalizedError, Equatable {
     case notFound
     case failed(exitCode: Int32, stderrTail: String)
     case cancelled

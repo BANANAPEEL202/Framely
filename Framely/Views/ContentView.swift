@@ -67,9 +67,9 @@ struct ContentView: View {
             ZStack {
                 Color(hex: 0x30323B).opacity(0.35)
                     .ignoresSafeArea()
-                    .onTapGesture { model.editingID = nil }
+                    .onTapGesture { model.closeEditor() }
                     .transition(.opacity)
-                EditorSheet(model: model, item: item)
+                EditorSheet(model: model, item: item) { showingImporter = true }
                     .frame(
                         width: min(1120, geo.size.width - 52),
                         height: min(660, geo.size.height - 52))
@@ -91,15 +91,23 @@ struct ContentView: View {
     }
 }
 
+/// Resolves every dropped file first and hands them to the model in one
+/// call, so a multi-file drop opens as one batch rather than N single edits.
 @MainActor
 func handleDrop(_ providers: [NSItemProvider], model: AppModel) -> Bool {
-    var accepted = false
-    for provider in providers where provider.hasItemConformingToTypeIdentifier(UTType.fileURL.identifier) {
-        accepted = true
-        _ = provider.loadObject(ofClass: URL.self) { url, _ in
-            guard let url else { return }
-            Task { @MainActor in model.addVideos(urls: [url]) }
-        }
+    let fileProviders = providers.filter {
+        $0.hasItemConformingToTypeIdentifier(UTType.fileURL.identifier)
     }
-    return accepted
+    guard !fileProviders.isEmpty else { return false }
+    Task { @MainActor in
+        var urls: [URL] = []
+        for provider in fileProviders {
+            let url: URL? = await withCheckedContinuation { cont in
+                _ = provider.loadObject(ofClass: URL.self) { url, _ in cont.resume(returning: url) }
+            }
+            if let url { urls.append(url) }
+        }
+        model.addVideos(urls: urls)
+    }
+    return true
 }
